@@ -1,0 +1,61 @@
+﻿@model IEnumerable<HiSUP.Models.Student>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Section Students</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Faculty/Dashboard/@ViewBag.FacultyId" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Section Students</h1>
+                <p>Students enrolled in section @ViewBag.SectionCode</p>
+            </div>
+
+            <a href="/Faculty/Dashboard/@ViewBag.FacultyId" class="add-btn">Back</a>
+        </div>
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Program</th>
+                        <th>Section</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.RollNo</td>
+                            <td>@s.Name</td>
+                            <td>@s.Email</td>
+                            <td>@s.ProgramName</td>
+                            <td>@s.Section</td>
+                            <td>@s.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

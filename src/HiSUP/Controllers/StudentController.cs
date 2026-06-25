@@ -26,6 +26,22 @@ namespace HiSUP.Controllers
                 return NotFound();
             }
 
+            // Get enrolled courses for this student
+            var enrollments = await (from e in _context.Enrollments
+                                     join sec in _context.Sections on e.SectionID equals sec.SectionID
+                                     join c in _context.Courses on sec.CourseID equals c.CourseID
+                                     where e.StudentID == id
+                                     select new
+                                     {
+                                         c.CourseCode,
+                                         c.CourseName,
+                                         c.CreditHours,
+                                         sec.Semester,
+                                         sec.Year,
+                                         Grade = 0.0m
+                                     }).ToListAsync();
+
+            ViewBag.Enrollments = enrollments;
             return View(student);
         }
 
@@ -167,5 +183,32 @@ namespace HiSUP.Controllers
             return View(grades);
         }
 
+  
+    // GET: Student/Profile/5
+public async Task<IActionResult> Profile(int id)
+        {
+            var student = await _context.Students
+                .FirstOrDefaultAsync(s => s.StudentID == id);
+
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            var courses = await (from e in _context.Enrollments
+                                 join sec in _context.Sections on e.SectionID equals sec.SectionID
+                                 join c in _context.Courses on sec.CourseID equals c.CourseID
+                                 where e.StudentID == id
+                                 select new
+                                 {
+                                     c.CourseCode,
+                                     c.CourseName,
+                                     sec.Semester,
+                                     sec.Year
+                                 }).ToListAsync();
+
+            ViewBag.Courses = courses;
+            return View(student);
+        }
     }
 }

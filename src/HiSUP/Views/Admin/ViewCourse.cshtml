@@ -1,0 +1,72 @@
+﻿@model HiSUP.Models.Course
+
+@{
+    ViewData["Title"] = "View Course";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Course</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Courses" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Course Details</h1>
+                <p>View complete course information.</p>
+            </div>
+
+            <a href="/Admin/EditCourse/@Model.CourseID" class="add-btn">Edit Course</a>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-grid">
+
+                <div class="info-box">
+                    <label>Course Code</label>
+                    <p>@Model.CourseCode</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Course Name</label>
+                    <p>@Model.CourseName</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Credit Hours</label>
+                    <p>@Model.CreditHours</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Department</label>
+                    <p>
+                        @{
+                            var deptName = "";
+                            foreach (var dept in ViewBag.Departments)
+                            {
+                                if (dept.DepartmentID == Model.DepartmentID)
+                                {
+                                    deptName = dept.DepartmentName;
+                                    break;
+                                }
+                            }
+                        }
+                        @deptName
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

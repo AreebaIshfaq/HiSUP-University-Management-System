@@ -23,35 +23,11 @@
 
             @if (Model.Any())
             {
-                <table class="table table-bordered">
+                <table class="table-university">
                     <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Author</th>
-                            <th>Category</th>
-                            <th>Available</th>
-                        </tr>
+                        <tr><th>Title</th><th>Author</th><th>Category</th><th>Available</th></tr>
                     </thead>
-                    <tbody>
-                        @foreach (var book in Model)
-                        {
-                            <tr>
-                                <td>@book.Title</td>
-                                <td>@book.Author</td>
-                                <td>@book.Category</td>
-                                <td>
-                                    @if (book.IsAvailable)
-                                    {
-                                        <span class="badge bg-success">Available</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-danger">Borrowed</span>
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
+                    ...
                 </table>
             }
             else if (!string.IsNullOrEmpty(searchTerm))

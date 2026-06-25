@@ -1,0 +1,59 @@
+﻿@model HiSUP.Models.Student
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Payment</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Finance/FeeRecords" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Update Student Payment</h1>
+                <p>Record fee payment and update dues.</p>
+            </div>
+        </div>
+
+        <div class="edit-card">
+            <form asp-controller="Finance" asp-action="UpdatePayment" method="post">
+                <input type="hidden" name="studentId" value="@Model.StudentID" />
+
+                <div class="form-grid">
+                    <input value="@Model.RollNo" readonly />
+                    <input value="@Model.Name" readonly />
+
+                    <input value="@ViewBag.TotalFee" readonly />
+                    <input value="@ViewBag.Paid" readonly />
+
+                    <input type="number" step="0.01" name="amountPaid" placeholder="New Payment" required />
+
+                    <select name="paymentMethod" required>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+
+                <div class="fee-summary-box">
+                    <p><b>Total Paid:</b> PKR @ViewBag.Paid</p>
+                    <p><b>Remaining Due:</b> PKR @ViewBag.Due</p>
+                </div>
+
+                <button type="submit" class="save-btn">Update Payment</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,56 +1,90 @@
-﻿@using HiSUP.Models
-@model List<Student>
+﻿@model IEnumerable<HiSUP.Models.Student>
 
 @{
-    ViewData["Title"] = "Mark Attendance";
-    int sectionId = ViewBag.SectionId;
+    Layout = null;
 }
 
-<div class="container mt-4">
-    <div class="card shadow">
-        <div class="card-header bg-warning">
-            <h3>Mark Attendance</h3>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Faculty/Dashboard/@ViewBag.FacultyId" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Mark Attendance</h1>
+                <p>Mark attendance for enrolled students.</p>
+            </div>
+
+            <a href="/Faculty/Dashboard/@ViewBag.FacultyId" class="add-btn">Back</a>
         </div>
-        <div class="card-body">
-            <form method="post">
-                <input type="hidden" name="sectionId" value="@sectionId" />
 
-                <div class="mb-3">
-                    <label class="form-label">Date:</label>
-                    <input type="date" name="date" class="form-control"
-                           value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
-                </div>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">@TempData["Success"]</div>
+        }
 
-                <table class="table table-bordered">
-                    <thead>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error">@TempData["Error"]</div>
+        }
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model)
+                    {
                         <tr>
-                            <th>Student ID</th>
-                            <th>Student Name</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var student in Model)
-                        {
-                            <tr>
-                                <td>@student.StudentID</td>
-                                <td>@student.Name</td>
+                            <td>@s.RollNo</td>
+                            <td>@s.Name</td>
+                            <td>@s.Email</td>
+
+                            <form asp-controller="Faculty" asp-action="MarkAttendance" method="post">
                                 <td>
-                                    <select name="status" class="form-select">
+                                    <input type="date" name="date" required />
+                                </td>
+
+                                <td>
+                                    <select name="status" required>
                                         <option value="Present">Present</option>
                                         <option value="Absent">Absent</option>
                                         <option value="Late">Late</option>
                                     </select>
-                                    <input type="hidden" name="studentId" value="@student.StudentID" />
                                 </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
 
-                <button type="submit" class="btn btn-primary">Save Attendance</button>
-                <a asp-action="Dashboard" asp-route-id="500" class="btn btn-secondary">Cancel</a>
-            </form>
+                                <td>
+                                    <input type="hidden" name="studentId" value="@s.StudentID" />
+                                    <input type="hidden" name="sectionId" value="@ViewBag.SectionId" />
+                                    <input type="hidden" name="facultyId" value="@ViewBag.FacultyId" />
+
+                                    <button type="submit" class="save-mini-btn">Save</button>
+                                </td>
+                            </form>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
+
     </div>
-</div>
+
+</body>
+</html>

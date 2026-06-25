@@ -1,0 +1,39 @@
+﻿@using HiSUP.Models
+@model List<Faculty>
+
+@{
+    ViewData["Title"] = "Faculty Directory";
+}
+
+<div class="card-university">
+    <div class="card-header-university">
+        <h3>👩‍🏫 Faculty Directory</h3>
+    </div>
+    <div class="card-body">
+        <table class="table-university">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                    <th>Actions</th>
+                </td>
+            </thead>
+            <tbody>
+                @foreach (var faculty in Model)
+                {
+                    <tr>
+                        <td>@faculty.FacultyID</td>
+                        <td>Dr. @faculty.Name</td>
+                        <td>@faculty.Email</td>
+                        <td>@faculty.Designation</td>
+                        <td>
+                            <a href="/Faculty/Profile/@faculty.FacultyID" class="btn-university-info btn-sm">View Profile</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

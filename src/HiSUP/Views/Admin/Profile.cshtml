@@ -1,0 +1,43 @@
+﻿@using HiSUP.Models
+@model Student
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="dashboard-card text-center">
+            <div class="display-1">🎓</div>
+            <h3>@Model.Name</h3>
+            <p>ID: @Model.StudentID</p>
+            <p>📧 @Model.Email</p>
+            <p>CGPA: <strong>@Model.CGPA</strong></p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card-university">
+            <div class="card-header-university">
+                <h5>Enrolled Courses</h5>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Courses != null && ((IEnumerable<dynamic>)ViewBag.Courses).Count() > 0)
+                {
+                    <table class="table-university">
+                        <thead><tr><th>Course Code</th><th>Course Name</th><th>Semester</th></tr></thead>
+                        <tbody>
+                            @foreach (var course in ViewBag.Courses)
+                            {
+                                <tr><td>@course.CourseCode</td><td>@course.CourseName</td><td>@course.Semester @course.Year</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Not enrolled in any courses yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

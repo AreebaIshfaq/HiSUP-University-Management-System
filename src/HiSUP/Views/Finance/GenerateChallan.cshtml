@@ -1,0 +1,287 @@
+﻿@model HiSUP.Models.Student
+
+@{
+    Layout = null;
+
+    decimal totalFee = ViewBag.TotalFee;
+    decimal paid = ViewBag.Paid;
+    decimal due = ViewBag.Due;
+
+    decimal tuitionFee = 120000;
+    decimal examFee = 20000;
+    decimal libraryFee = 10000;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Fee Challan</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+            .challan-page {
+                background: #eef5fb;
+                padding: 25px;
+                font-family: Arial, sans-serif;
+            }
+
+            .challan-top {
+                background: #073b70;
+                color: white;
+                padding: 22px 30px;
+                border-radius: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+
+            .challan-actions a,
+            .challan-actions button {
+                background: #f0b400;
+                color: #073b70;
+                border: none;
+                padding: 12px 22px;
+                border-radius: 12px;
+                font-weight: 800;
+                text-decoration: none;
+                cursor: pointer;
+                margin-left: 10px;
+            }
+
+            .challan-wrap {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+
+            .challan-copy {
+                background: white;
+                border: 2px solid #222;
+                padding: 14px;
+            }
+
+            .red-line {
+                height: 12px;
+                background: red;
+                margin: -14px -14px 10px;
+            }
+
+            .challan-head {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border-bottom: 1px solid #222;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
+            }
+
+            .challan-head img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .challan-head h3 {
+                margin: 0;
+                font-size: 18px;
+                text-align: center;
+            }
+
+            .challan-head p {
+                margin: 2px 0;
+                font-size: 11px;
+                text-align: center;
+            }
+
+            .copy-label {
+                text-align: right;
+                font-weight: bold;
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            .line-row {
+                display: flex;
+                border-bottom: 1px solid #555;
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+
+            .line-row span:first-child {
+                width: 120px;
+            }
+
+            .line-row span:last-child {
+                flex: 1;
+                font-weight: bold;
+                text-align: center;
+            }
+
+            .challan-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 12px;
+                font-size: 13px;
+            }
+
+            .challan-table th,
+            .challan-table td {
+                border: 1px solid #333;
+                padding: 8px;
+            }
+
+            .challan-table th {
+                background: #eee;
+            }
+
+            .amount-box {
+                border: 1px solid #333;
+                margin-top: 14px;
+                padding: 12px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .bank-box {
+                border: 1px solid #333;
+                margin-top: 14px;
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            @@media print {
+                .challan-top {
+                    display: none;
+                }
+
+                body {
+                    background: white;
+                }
+
+                .challan-page {
+                    padding: 0;
+                    background: white;
+                }
+            }
+    </style>
+</head>
+
+<body class="challan-page">
+
+    <div class="challan-top">
+        <h1>Generate Fee Challan</h1>
+
+        <div class="challan-actions">
+            <button onclick="window.print()">Print Challan</button>
+            <a href="/Finance/GenerateChallanList">Back</a>
+        </div>
+    </div>
+
+    <div class="challan-wrap">
+
+        @foreach (var copy in new[] { "Bank Copy", "Student Copy", "University Copy" })
+        {
+            <div class="challan-copy">
+                <div class="red-line"></div>
+
+                <div class="challan-head">
+                    <img src="~/Images/hitec-logo.png" />
+                    <div>
+                        <h3>HITEC University Taxila</h3>
+                        <p>Telephone: +92-51-4908146-50 | Web: www.hitecuni.edu.pk</p>
+                    </div>
+                </div>
+
+                <div class="copy-label">@copy</div>
+
+                <div class="line-row">
+                    <span>Challan No:</span>
+                    <span>HITEC-2026-@Model.StudentID</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Issue Date:</span>
+                    <span>@ViewBag.IssueDate</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Due Date:</span>
+                    <span>@ViewBag.DueDate</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Name:</span>
+                    <span>@Model.Name</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Roll No:</span>
+                    <span>@Model.RollNo</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Program:</span>
+                    <span>@Model.ProgramName</span>
+                </div>
+
+                <table class="challan-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Particulars</th>
+                            <th>Amount Payable</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Tuition Fee</td>
+                            <td>@tuitionFee.ToString("N0")</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Examination Fee</td>
+                            <td>@examFee.ToString("N0")</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Library Fee</td>
+                            <td>@libraryFee.ToString("N0")</td>
+                        </tr>
+
+                        <tr>
+                            <th colspan="2">Gross Amount Payable</th>
+                            <th>@totalFee.ToString("N0")</th>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="line-row" style="margin-top:12px;">
+                    <span>Already Paid:</span>
+                    <span>@paid.ToString("N0")</span>
+                </div>
+
+                <div class="line-row">
+                    <span>Balance Payable:</span>
+                    <span>@due.ToString("N0")</span>
+                </div>
+
+                <div class="amount-box">
+                    Total Amount to be Paid<br />
+                    Rs. @due.ToString("N0") Only
+                </div>
+
+                <div class="bank-box">
+                    <b>Payment Mode:</b> Cash / Cheque / Online <br />
+                    <b>Bank:</b> HITEC University Finance Office
+                </div>
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>

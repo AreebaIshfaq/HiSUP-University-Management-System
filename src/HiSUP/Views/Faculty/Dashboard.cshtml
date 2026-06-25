@@ -1,33 +1,118 @@
-﻿@using HiSUP.Models
-@model Faculty
+﻿@model HiSUP.Models.Faculty
 
 @{
-    ViewData["Title"] = "Faculty Dashboard";
+    ViewData["Title"] = "Faculty Portal";
+    Layout = null;
+    var sections = ViewBag.Sections;
 }
 
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3>Welcome, Dr. @Model.Name!</h3>
-                </div>
-                <div class="card-body">
-                    <h5>Faculty Information</h5>
-                    <table class="table">
-                        <tr><th>Faculty ID:</th><td>@Model.FacultyID</td></tr>
-                        <tr><th>Email:</th><td>@Model.Email</td></tr>
-                        <tr><th>Designation:</th><td>@Model.Designation</td></tr>
-                    </table>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
 
-                    <hr />
-                    <h5>Quick Actions</h5>
-                    <div class="mt-3">
-                        <a href="/Faculty/MarkAttendance?facultyId=500&sectionId=1" class="btn btn-warning m-2">Mark Attendance</a>
-                        <a href="/Faculty/EnterGrades?facultyId=500&sectionId=1" class="btn btn-success m-2">Enter Grades</a>
-                    </div>
-                </div>
+<body class="student-page">
+
+    <a href="/" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Faculty Portal</h1>
+                <p>Welcome back, @Model.Name</p>
+            </div>
+
+            <div class="student-avatar">
+                @Model.Name?.Substring(0, 1)
             </div>
         </div>
+
+        <div class="portal-summary">
+
+            <div class="summary-card">
+                <h3>Faculty ID</h3>
+                <p>@Model.FacultyID</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Designation</h3>
+                <p>@Model.Designation</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Email</h3>
+                <p style="font-size:18px;">@Model.Email</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Status</h3>
+                <p>@Model.Status</p>
+            </div>
+
+        </div>
+
+        <div class="student-actions">
+            <a href="/Faculty/Profile/@Model.FacultyID" class="portal-action-btn">My Profile</a>
+        </div>
+
+        <div class="student-table-card">
+            <h2 class="table-title">My Assigned Sections</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Section</th>
+                        <th>Semester</th>
+                        <th>Year</th>
+                        <th>Students</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (sections != null)
+                    {
+                        foreach (var item in sections)
+                        {
+                            <tr>
+                                <td>@item.CourseCode</td>
+                                <td>@item.CourseName</td>
+                                <td>@item.SectionCode</td>
+                                <td>@item.Semester</td>
+                                <td>@item.Year</td>
+                                <td>@item.EnrolledCount</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a class="view"
+                                           href="/Faculty/MarkAttendance?facultyId=@Model.FacultyID&sectionId=@item.SectionID">
+                                            Attendance
+                                        </a>
+
+                                        <a class="edit"
+                                           href="/Faculty/EnterGrades?facultyId=@Model.FacultyID&sectionId=@item.SectionID">
+                                            Grades
+                                        </a>
+
+                                        <a class="delete"
+                                           style="background:#073b70;"
+                                           href="/Faculty/SectionStudents?facultyId=@Model.FacultyID&sectionId=@item.SectionID">
+                                            Students
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
     </div>
-</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    Layout = null;
+    decimal total = ViewBag.TotalFeeAmount;
+    decimal collected = ViewBag.TotalCollected;
+    decimal pending = ViewBag.PendingDues;
+    decimal rate = total > 0 ? Math.Round((collected / total) * 100, 0) : 0;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Reports</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Finance/Dashboard" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Finance Reports</h1>
+                <p>Collection summary, pending dues and paid students.</p>
+            </div>
+        </div>
+
+        <div class="portal-summary">
+            <div class="summary-card">
+                <h3>Total Fee Amount</h3>
+                <p>PKR @total.ToString("N0")</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Collected</h3>
+                <p>PKR @collected.ToString("N0")</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Dues</h3>
+                <p>PKR @pending.ToString("N0")</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Collection Rate</h3>
+                <p>@rate%</p>
+            </div>
+        </div>
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Program</th>
+                        <th>Total Fee</th>
+                        <th>Paid</th>
+                        <th>Due</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.RollNo</td>
+                            <td>@r.Name</td>
+                            <td>@r.ProgramName</td>
+                            <td>PKR @r.TotalFee.ToString("N0")</td>
+                            <td>PKR @r.Paid.ToString("N0")</td>
+                            <td>PKR @r.Due.ToString("N0")</td>
+                            <td>
+                                <span class="status-badge @r.Status.ToLower()">@r.Status</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

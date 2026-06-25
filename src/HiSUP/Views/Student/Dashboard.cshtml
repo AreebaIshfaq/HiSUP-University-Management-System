@@ -1,35 +1,114 @@
-﻿@using HiSUP.Models
-@model Student
+﻿@model HiSUP.Models.Student
 
 @{
-    ViewData["Title"] = "Student Dashboard";
+    ViewData["Title"] = "Student Portal";
+    Layout = null;
+    var enrollments = ViewBag.Enrollments;
 }
 
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3>Welcome, @Model.Name!</h3>
-                </div>
-                <div class="card-body">
-                    <h5>Student Information</h5>
-                    <table class="table">
-                        <tr><th>Student ID:</th><td>@Model.StudentID</td></tr>
-                        <tr><th>Name:</th><td>@Model.Name</td></tr>
-                        <tr><th>Email:</th><td>@Model.Email</td></tr>
-                        <tr><th>Phone:</th><td>@Model.Phone</td></tr>
-                        <tr><th>CGPA:</th><td>@Model.CGPA</td></tr>
-                    </table>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
 
-                    <!-- ADD THIS BUTTON SECTION RIGHT HERE -->
-                    <div class="mt-3">
-                        <a href="/Student/Register" class="btn btn-success">Register Courses</a>
-                        <a href="/Student/FeePayment/@Model.StudentID" class="btn btn-success m-2">Pay Fees</a>
-                        <a href="/Student/Transcript/@Model.StudentID" class="btn btn-info m-2">View Transcript</a>
-                    </div>
-                </div>
+<body class="student-page">
+
+    <a href="/" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Student Portal</h1>
+                <p>Welcome back, @Model.Name</p>
+            </div>
+
+            <div class="student-avatar">
+                @Model.Name?.Substring(0, 1)
             </div>
         </div>
+
+        <div class="portal-summary">
+
+            <div class="summary-card">
+                <h3>Roll No</h3>
+                <p>@Model.RollNo</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Program</h3>
+                <p>@Model.ProgramName</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Section</h3>
+                <p>@Model.Section</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>CGPA</h3>
+                <p>@(Model.CGPA ?? 0)</p>
+            </div>
+
+        </div>
+
+        <div class="student-actions">
+
+            <a href="/Student/Profile/@Model.StudentID" class="portal-action-btn">
+                My Profile
+            </a>
+
+            <a href="/Student/Register?studentId=@Model.StudentID" class="portal-action-btn">
+                Register Courses
+            </a>
+
+            <a href="/Student/FeePayment/@Model.StudentID" class="portal-action-btn">
+                Fee Details
+            </a>
+
+            <a href="/Student/Transcript/@Model.StudentID" class="portal-action-btn">
+                Transcript
+            </a>
+
+        </div>
+
+        <div class="student-table-card">
+            <h2 class="table-title">My Enrolled Courses</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Credit Hours</th>
+                        <th>Semester</th>
+                        <th>Year</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (enrollments != null)
+                    {
+                        foreach (var item in enrollments)
+                        {
+                            <tr>
+                                <td>@item.CourseCode</td>
+                                <td>@item.CourseName</td>
+                                <td>@item.CreditHours</td>
+                                <td>@item.Semester</td>
+                                <td>@item.Year</td>
+                                <td>Not graded</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
     </div>
-</div>
+
+</body>
+</html>

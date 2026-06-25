@@ -11,8 +11,8 @@ namespace HiSUP.Models
 
         public int SectionID { get; set; }
 
-        public DateTime EnrollmentDate { get; set; }
+        public DateTime EnrollmentDate { get; set; } = DateTime.Now;
 
-        public string Status { get; set; }
+        public string? Status { get; set; } = "Active";
     }
 }

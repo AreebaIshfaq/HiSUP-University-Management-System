@@ -1,0 +1,78 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    Layout = null;
+    decimal totalFee = ViewBag.TotalFee;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Update</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Finance/Dashboard" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Payment Update</h1>
+                <p>Select a student and record new fee payment.</p>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">@TempData["Success"]</div>
+        }
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Program</th>
+                        <th>Total Fee</th>
+                        <th>Paid</th>
+                        <th>Due</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        decimal due = totalFee - s.Paid;
+                        string status = s.Paid == 0 ? "Pending" : s.Paid < totalFee ? "Partial" : "Paid";
+
+                        <tr>
+                            <td>@s.RollNo</td>
+                            <td>@s.Name</td>
+                            <td>@s.ProgramName</td>
+                            <td>PKR @totalFee.ToString("N0")</td>
+                            <td>PKR @s.Paid.ToString("N0")</td>
+                            <td>PKR @due.ToString("N0")</td>
+                            <td>
+                                <span class="status-badge @status.ToLower()">@status</span>
+                            </td>
+                            <td>
+                                <a class="edit" href="/Finance/UpdatePayment/@s.StudentID">
+                                    Update
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

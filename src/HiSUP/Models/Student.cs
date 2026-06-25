@@ -7,27 +7,35 @@ namespace HiSUP.Models
         [Key]
         public int StudentID { get; set; }
 
-        [Required]
-        public string CNIC { get; set; }
+        public string? RollNo { get; set; }
 
-        [Required]
-        public string Name { get; set; }
+        public string? CNIC { get; set; }
 
-        [Required]
+        public string? Name { get; set; }
+
         [EmailAddress]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
-        public string? Phone { get; set; }  // ← Allow null
+        public string? Password { get; set; }
 
-        public string? Gender { get; set; }  // ← Allow null
+        public string? Phone { get; set; }
 
-        public DateTime EnrollmentDate { get; set; }
+        public string? Gender { get; set; }
 
-        public string? Status { get; set; }  // ← Allow null
+        public DateTime EnrollmentDate { get; set; } = DateTime.Now;
+
+        public string? Status { get; set; } = "Active";
 
         public decimal? CGPA { get; set; }
 
         public int DepartmentID { get; set; }
+
         public int ProgramID { get; set; }
+
+        public string? ProgramName { get; set; }
+
+        public string? Batch { get; set; }
+
+        public string? Section { get; set; }
     }
 }

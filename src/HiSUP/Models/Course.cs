@@ -7,11 +7,9 @@ namespace HiSUP.Models
         [Key]
         public int CourseID { get; set; }
 
-        [Required]
-        public string CourseCode { get; set; }
+        public string? CourseCode { get; set; }
 
-        [Required]
-        public string CourseName { get; set; }
+        public string? CourseName { get; set; }
 
         public int CreditHours { get; set; }
 

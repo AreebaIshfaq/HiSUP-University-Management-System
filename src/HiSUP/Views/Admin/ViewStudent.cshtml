@@ -1,0 +1,119 @@
+﻿@model HiSUP.Models.Student
+
+@{
+    ViewData["Title"] = "View Student";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Student</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Students" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Student Profile</h1>
+                <p>View complete student academic and portal information.</p>
+            </div>
+
+            <a href="/Admin/EditStudent/@Model.StudentID" class="add-btn">Edit Student</a>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-top">
+                <div class="profile-avatar">
+                    @if (!string.IsNullOrEmpty(Model.Name))
+                    {
+                        @Model.Name.Substring(0, 1).ToUpper()
+                    }
+                    else
+                    {
+                        @:S
+                    }
+                </div>
+
+                <div>
+                    <h2>@Model.Name</h2>
+                    <p>@Model.RollNo</p>
+                    <span class="status-badge">@Model.Status</span>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+
+                <div class="info-box">
+                    <label>Roll No</label>
+                    <p>@Model.RollNo</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Full Name</label>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Email</label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Password</label>
+                    <p>@Model.Password</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Program</label>
+                    <p>@Model.ProgramName</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Batch</label>
+                    <p>@Model.Batch</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Section</label>
+                    <p>@Model.Section</p>
+                </div>
+
+                <div class="info-box">
+                    <label>CNIC</label>
+                    <p>@Model.CNIC</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Phone</label>
+                    <p>@Model.Phone</p>
+                </div>
+
+                <div class="info-box">
+                    <label>CGPA</label>
+                    <p>@Model.CGPA</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Enrollment Date</label>
+                    <p>@Model.EnrollmentDate.ToString("dd MMM yyyy")</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Status</label>
+                    <p>@Model.Status</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+﻿@model HiSUP.Models.Enrollment
+
+@{
+    ViewData["Title"] = "View Enrollment";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enrollment Details</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Enrollments" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Enrollment Details</h1>
+                <p>View student enrollment information.</p>
+            </div>
+        </div>
+
+        @{
+            var studentName = "";
+            var rollNo = "";
+            var sectionCode = "";
+            var courseName = "";
+
+            foreach (var s in ViewBag.Students)
+            {
+                if (s.StudentID == Model.StudentID)
+                {
+                    studentName = s.Name;
+                    rollNo = s.RollNo;
+                    break;
+                }
+            }
+
+            foreach (var sec in ViewBag.Sections)
+            {
+                if (sec.SectionID == Model.SectionID)
+                {
+                    sectionCode = sec.SectionCode;
+
+                    foreach (var c in ViewBag.Courses)
+                    {
+                        if (c.CourseID == sec.CourseID)
+                        {
+                            courseName = c.CourseCode + " - " + c.CourseName;
+                            break;
+                        }
+                    }
+
+                    break;
+                }
+            }
+        }
+
+        <div class="profile-card">
+            <div class="profile-grid">
+
+                <div class="info-box">
+                    <label>Student</label>
+                    <p>@studentName</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Roll No</label>
+                    <p>@rollNo</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Section</label>
+                    <p>@sectionCode</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Course</label>
+                    <p>@courseName</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Enrollment Date</label>
+                    <p>@Model.EnrollmentDate.ToString("dd MMM yyyy")</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Status</label>
+                    <p>@Model.Status</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿@using HiSUP.Models
+@model Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card-university">
+            <div class="card-header-university">
+                <h3>@Model.CourseCode - @Model.CourseName</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Credit Hours:</strong> @Model.CreditHours</p>
+
+                <h5>Course Sections</h5>
+
+                @if (ViewBag.Sections == null)
+                {
+                    <p>No sections available for this course.</p>
+                }
+                else
+                {
+                    <table class="table-university">
+                        <thead>
+                            <tr>
+                                <th>Section</th>
+                                <th>Semester</th>
+                                <th>Enrolled</th>
+                                <th>Capacity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (dynamic sec in ViewBag.Sections)
+                            {
+                                <tr>
+                                    <td>@sec.SectionCode</td>
+                                    <td>@sec.Semester @sec.Year</td>
+                                    <td>@sec.EnrolledCount</td>
+                                    <td>@sec.Capacity</td>
+                                    <td>@(sec.EnrolledCount >= sec.Capacity ? "Full" : "Open")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

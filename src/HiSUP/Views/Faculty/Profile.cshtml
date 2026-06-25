@@ -1,0 +1,57 @@
+﻿@using HiSUP.Models
+@model Faculty
+
+@{
+    ViewData["Title"] = "Faculty Profile";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="dashboard-card text-center">
+            <div class="display-1">👩‍🏫</div>
+            <h3>Dr. @Model.Name</h3>
+            <p>@Model.Designation</p>
+            <p>📧 @Model.Email</p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card-university">
+            <div class="card-header-university">
+                <h5>Courses Taught</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    var coursesList = ViewBag.Courses as IEnumerable<dynamic>;
+                    if (coursesList != null && coursesList.Any())
+                    {
+                        <table class="table-university">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Section</th>
+                                    <th>Semester</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in coursesList)
+                                {
+                                    <tr>
+                                        <td>@course.CourseCode</td>
+                                        <td>@course.CourseName</td>
+                                        <td>@course.SectionCode</td>
+                                        <td>@course.Semester @course.Year</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No courses assigned yet.</p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

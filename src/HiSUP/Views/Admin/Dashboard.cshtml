@@ -1,59 +1,96 @@
 ﻿@{
     ViewData["Title"] = "Admin Dashboard";
+    Layout = null;
 }
 
-<div class="container mt-4">
-    <h2 class="text-center mb-4">Admin Dashboard</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
 
-    <div class="row">
-        <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-body text-center">
-                    <h1 class="display-4">@ViewBag.TotalStudents</h1>
-                    <p>Total Students</p>
-                </div>
-            </div>
+<a href="/" class="back-btn">←</a>
+
+<div class="admin-dashboard">
+    <div class="admin-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome Admin! Manage university portal operations from one place.</p>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-body text-center">
-                    <h1 class="display-4">@ViewBag.TotalFaculty</h1>
-                    <p>Total Faculty</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-white bg-warning mb-3">
-                <div class="card-body text-center">
-                    <h1 class="display-4">@ViewBag.TotalCourses</h1>
-                    <p>Total Courses</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-white bg-info mb-3">
-                <div class="card-body text-center">
-                    <h1 class="display-4">@ViewBag.TotalEnrollments</h1>
-                    <p>Total Enrollments</p>
-                </div>
-            </div>
-        </div>
+        <a class="logout-btn" href="/">Logout</a>
     </div>
 
-    <div class="row mt-4">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    <h5>Quick Actions</h5>
-                </div>
-                <div class="card-body">
-                    <a href="/Admin/Students" class="btn btn-primary m-2">Manage Students</a>
-                    <a href="/Admin/Courses" class="btn btn-success m-2">Manage Courses</a>
-                </div>
+    <div class="dashboard-cards">
+        <div class="dash-card">
+            <span>🎓</span>
+            <h3>Students</h3>
+            <p>Manage student records, profiles and academic data.</p>
+            <a href="/Admin/Students">Manage</a>
+        </div>
+            <div class="dash-card">
+                <span>🏢</span>
+                <h3>Departments</h3>
+                <p>Manage university departments</p>
+                <a href="/Admin/Departments">Manage</a>
             </div>
+
+            <div class="dash-card">
+                <span>🎯</span>
+                <h3>Programs</h3>
+                <p>Add and manage degree programs.</p>
+                <a href="/Admin/Programs">Manage</a>
+            </div>
+
+        <div class="dash-card">
+            <span>🧑‍🏫</span>
+            <h3>Faculty</h3>
+            <p>View faculty members, departments and profiles.</p>
+            <a href="/Admin/Faculty">Manage</a>
+        </div>
+
+        <div class="dash-card">
+            <span>📚</span>
+            <h3>Courses</h3>
+            <p>Create, update and view university courses.</p>
+            <a href="/Admin/Courses">Manage</a>
+        </div>
+            <div class="dash-card">
+                <span>🧩</span>
+                <h3>Sections</h3>
+                <p>Create course sections and assign faculty.</p>
+                <a href="/Admin/Sections">Manage</a>
+            </div>
+
+            <div class="dash-card">
+                <span>📝</span>
+                <h3>Enrollments</h3>
+                <p>Enroll students into course sections.</p>
+                <a href="/Admin/Enrollments">Manage</a>
+            </div>
+
+        <div class="dash-card">
+            <span>💰</span>
+            <h3>Fee Management</h3>
+            <p>View fee structure, payments and pending dues.</p>
+                <a href="/Admin/FeeManagement" class="manage-btn">
+                    Manage
+                </a>
         </div>
     </div>
 </div>
+
+<script>
+    function showSoon() {
+        alert("This feature is coming soon.");
+    }
+</script>
+</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
+
+

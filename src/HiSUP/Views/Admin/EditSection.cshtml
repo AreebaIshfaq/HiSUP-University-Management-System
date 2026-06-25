@@ -1,0 +1,92 @@
+﻿@model HiSUP.Models.Section
+
+@{
+    ViewData["Title"] = "Edit Section";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Section</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Sections" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Edit Section</h1>
+                <p>Update course section and faculty assignment.</p>
+            </div>
+
+            <a href="/Admin/Sections" class="add-btn">Back to Sections</a>
+        </div>
+
+        <div class="edit-card">
+            <form asp-controller="Admin" asp-action="EditSection" method="post">
+
+                <input type="hidden" asp-for="SectionID" />
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Section Code</label>
+                        <input asp-for="SectionCode" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course</label>
+                        <select asp-for="CourseID">
+                            @foreach (var c in ViewBag.Courses)
+                            {
+                                <option value="@c.CourseID">@c.CourseCode - @c.CourseName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Faculty</label>
+                        <select asp-for="FacultyID">
+                            @foreach (var f in ViewBag.Faculty)
+                            {
+                                <option value="@f.FacultyID">@f.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Semester</label>
+                        <input asp-for="Semester" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input asp-for="Year" type="number" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input asp-for="Capacity" type="number" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrolled Count</label>
+                        <input asp-for="EnrolledCount" type="number" readonly />
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">Update Section</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

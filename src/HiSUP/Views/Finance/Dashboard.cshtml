@@ -1,0 +1,89 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+<a href="/" class="back-btn">←</a>
+
+<div class="student-container">
+
+    <div class="student-header">
+        <div>
+            <h1>Finance Dashboard</h1>
+            <p>Manage student fees, challans, payments and financial reports.</p>
+        </div>
+
+        <div class="student-avatar">F</div>
+    </div>
+
+    <div class="portal-summary">
+        <div class="summary-card">
+            <h3>Total Students</h3>
+            <p>@ViewBag.TotalStudents</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Fee</h3>
+            <p>PKR @String.Format("{0:N0}", ViewBag.TotalExpected)</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Collected</h3>
+            <p>PKR @String.Format("{0:N0}", ViewBag.TotalCollected)</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending</h3>
+            <p>PKR @String.Format("{0:N0}", ViewBag.PendingDues)</p>
+        </div>
+    </div>
+
+    <div class="finance-section-title">
+        <h2>Finance Operations</h2>
+        <p>Select a module to continue.</p>
+    </div>
+
+    <div class="finance-grid">
+
+        <div class="finance-card">
+            <div class="finance-icon">📋</div>
+            <h2>Fee Records</h2>
+            <p>View, search and manage student fee records.</p>
+            <a href="/Finance/FeeRecords" class="finance-btn">View Records →</a>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-icon green">🧾</div>
+            <h2>Generate Challan</h2>
+            <p>Create and print fee challans for students.</p>
+            <a href="/Finance/GenerateChallanList" class="finance-btn">Generate Challan →</a>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-icon yellow">💳</div>
+            <h2>Payment Update</h2>
+            <p>Record payments and automatically calculate dues.</p>
+            <a href="/Finance/PaymentUpdateList" class="finance-btn">Update Payment →</a>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-icon purple">📊</div>
+            <h2>Reports</h2>
+            <p>View collection summaries and defaulter reports.</p>
+            <a href="/Finance/Reports" class="finance-btn">View Reports →</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+﻿@model IEnumerable<HiSUP.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Enrollment Management";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enrollment Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Dashboard" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Enrollment Management</h1>
+                <p>Enroll students into course sections and manage active enrollments.</p>
+            </div>
+
+            <button type="button" class="add-btn" onclick="openEnrollmentForm()">+ Enroll Student</button>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error">@TempData["Error"]</div>
+        }
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Roll No</th>
+                        <th>Section</th>
+                        <th>Course</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var studentName = "";
+                        var rollNo = "";
+                        var sectionCode = "";
+                        var courseName = "";
+
+                        foreach (var s in ViewBag.Students)
+                        {
+                            if (s.StudentID == item.StudentID)
+                            {
+                                studentName = s.Name;
+                                rollNo = s.RollNo;
+                                break;
+                            }
+                        }
+
+                        foreach (var sec in ViewBag.Sections)
+                        {
+                            if (sec.SectionID == item.SectionID)
+                            {
+                                sectionCode = sec.SectionCode;
+
+                                foreach (var c in ViewBag.Courses)
+                                {
+                                    if (c.CourseID == sec.CourseID)
+                                    {
+                                        courseName = c.CourseCode + " - " + c.CourseName;
+                                        break;
+                                    }
+                                }
+
+                                break;
+                            }
+                        }
+
+                        <tr>
+                            <td>@studentName</td>
+                            <td>@rollNo</td>
+                            <td>@sectionCode</td>
+                            <td>@courseName</td>
+                            <td>@item.EnrollmentDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.Status</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a class="view" href="/Admin/ViewEnrollment/@item.EnrollmentID">View</a>
+
+                                    @if (item.Status != "Dropped")
+                                    {
+                                        <a class="delete" href="/Admin/DropEnrollment/@item.EnrollmentID"
+                                           onclick="return confirm('Are you sure you want to drop this enrollment?')">
+                                            Drop
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="student-modal" id="enrollmentModal">
+        <div class="student-form">
+            <span class="close" onclick="closeEnrollmentForm()">×</span>
+
+            <h2>Enroll Student</h2>
+
+            <form asp-controller="Admin" asp-action="AddEnrollment" method="post">
+                <div class="form-grid">
+
+                    <select name="StudentID" required>
+                        <option value="">Select Student</option>
+                        @foreach (var s in ViewBag.Students)
+                        {
+                            <option value="@s.StudentID">@s.RollNo - @s.Name</option>
+                        }
+                    </select>
+
+                    <select name="SectionID" required>
+                        <option value="">Select Section</option>
+                        @foreach (var sec in ViewBag.Sections)
+                        {
+                            var courseName = "";
+
+                            foreach (var c in ViewBag.Courses)
+                            {
+                                if (c.CourseID == sec.CourseID)
+                                {
+                                    courseName = c.CourseCode + " - " + c.CourseName;
+                                    break;
+                                }
+                            }
+
+                            <option value="@sec.SectionID">
+                                @sec.SectionCode - @courseName
+                            </option>
+                        }
+                    </select>
+
+                </div>
+
+                <button type="submit" class="save-btn">Save Enrollment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

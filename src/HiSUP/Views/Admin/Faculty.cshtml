@@ -1,0 +1,132 @@
+﻿@model IEnumerable<HiSUP.Models.Faculty>
+
+@{
+    ViewData["Title"] = "Faculty Management";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Dashboard" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Faculty Management</h1>
+                <p>Add, view, edit and manage faculty portal credentials.</p>
+            </div>
+
+            <button type="button" class="add-btn" onclick="openFacultyForm()">+ Add Faculty</button>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error">@TempData["Error"]</div>
+        }
+
+        <div class="student-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Faculty Code</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Email</th>
+                        <th>Password</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FacultyCode</td>
+                            <td>@item.Name</td>
+                            <td>@item.DepartmentName</td>
+                            <td>@item.Designation</td>
+                            <td>@item.Email</td>
+                            <td>@item.Password</td>
+                            <td>@item.Status</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a class="view" href="/Admin/ViewFaculty/@item.FacultyID">View</a>
+                                    <a class="edit" href="/Admin/EditFaculty/@item.FacultyID">Edit</a>
+                                    <a class="delete" href="/Admin/DeleteFaculty/@item.FacultyID"
+                                       onclick="return confirm('Are you sure you want to delete this faculty member?')">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="student-modal" id="facultyModal">
+        <div class="student-form">
+            <span class="close" onclick="closeFacultyForm()">×</span>
+
+            <h2>Add New Faculty</h2>
+
+            <form asp-controller="Admin" asp-action="AddFaculty" method="post">
+                <div class="form-grid">
+
+                    <input type="text" name="FacultyCode" id="facultyCode" placeholder="Faculty Code e.g. FAC-001" oninput="generateFacultyEmail()" required>
+
+                    <input type="text" name="Name" placeholder="Full Name" required>
+
+                    <select name="Designation" required>
+                        <option value="">Select Designation</option>
+                        <option value="Lecturer">Lecturer</option>
+                        <option value="Assistant Professor">Assistant Professor</option>
+                        <option value="Associate Professor">Associate Professor</option>
+                        <option value="Professor">Professor</option>
+                    </select>
+
+                    <input type="text" name="CNIC" placeholder="CNIC e.g. 61101-1234567-1">
+
+                    <input type="text" name="Phone" placeholder="Phone">
+
+                    <input type="text" name="Email" id="facultyEmail" placeholder="Email Auto Generate" readonly required>
+
+                    <input type="text" name="Password" id="facultyPassword" placeholder="Password" required>
+
+                    <button type="button" class="generate-btn" onclick="generateFacultyPassword()">Generate Password</button>
+
+                    <select name="DepartmentID" required>
+                        <option value="">Select Department</option>
+
+                        @foreach (var dept in ViewBag.Departments)
+                        {
+                            <option value="@dept.DepartmentID">
+                                @dept.DepartmentName
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="save-btn">Save Faculty</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

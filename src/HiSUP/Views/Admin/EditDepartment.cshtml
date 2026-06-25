@@ -1,0 +1,67 @@
+﻿@model HiSUP.Models.Department
+
+@{
+    ViewData["Title"] = "Edit Department";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Department</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Departments" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Edit Department</h1>
+                <p>Update department information.</p>
+            </div>
+
+            <a href="/Admin/Departments" class="add-btn">Back to Departments</a>
+        </div>
+
+        <div class="edit-card">
+            <form asp-controller="Admin" asp-action="EditDepartment" method="post">
+
+                <input type="hidden" asp-for="DepartmentID" />
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Department Name</label>
+                        <input asp-for="DepartmentName" placeholder="Computer Science" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department Code</label>
+                        <input asp-for="DepartmentCode" placeholder="CS" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input asp-for="Location" placeholder="Block A" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Created Date</label>
+                        <input value="@Model.CreatedDate?.ToString("yyyy-MM-dd")" type="date" readonly />
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">Update Department</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,32 +1,72 @@
-# HITEC-ADMS-HiSUP-182
+# \# HiSUP – HITEC Smart University Portal
 
-HITEC Smart University Portal - ADBMS Project
+# 
 
+# HiSUP is a Smart University Management System developed using ASP.NET Core MVC and SQL Server.
 
+# 
 
-\## Database Tables
+# \## Technologies
 
+# \- ASP.NET Core MVC
 
+# \- SQL Server
 
-| Table | Description |
+# \- Entity Framework Core
 
-|-------|-------------|
+# \- Bootstrap
 
-| Departments | University departments (CS, Business, Engineering) |
+# \- HTML/CSS/JavaScript
 
-| Programs | Degree programs (BSCS, BBA, BSEE) |
+# 
 
-| Students | Student personal and academic information |
+# \## Modules
 
-| Faculty | Teacher/Professor employment details |
+# \- Admin
 
-| Courses | Course catalog with codes and credit hours |
+# \- Student
 
-| Sections | Course sections for specific semesters |
+# \- Faculty
 
-| Enrollments | Student course registration records |
+# \- Finance
 
-| FeeStructure | Fee amounts for each program per semester |
+# 
 
-| FeePayments | Student fee payment transactions |
+# \## Database
+
+# 
+
+# Run
+
+# 
+
+# database/HiSUP\_Final\_Database.sql
+
+# 
+
+# to create the complete database with schema and sample data.
+
+# 
+
+# \## Features
+
+# 
+
+# \- Student Management
+
+# \- Faculty Management
+
+# \- Course Management
+
+# \- Enrollment Management
+
+# \- Attendance
+
+# \- Results
+
+# \- Fee Management
+
+# \- Challan Generation
+
+# \- Reports
 

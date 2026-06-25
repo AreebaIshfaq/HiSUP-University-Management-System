@@ -1,0 +1,96 @@
+﻿@model HiSUP.Models.Faculty
+
+@{
+    ViewData["Title"] = "Faculty Profile";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Profile</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Faculty" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Faculty Profile</h1>
+                <p>View complete faculty information.</p>
+            </div>
+        </div>
+
+        <div class="student-table-card">
+
+            <div style="padding:40px;">
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <label>Faculty Code</label>
+                        <input value="@Model.FacultyCode" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Full Name</label>
+                        <input value="@Model.Name" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Email</label>
+                        <input value="@Model.Email" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Phone</label>
+                        <input value="@Model.Phone" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>CNIC</label>
+                        <input value="@Model.CNIC" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Department</label>
+                        <input value="@Model.DepartmentName" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Designation</label>
+                        <input value="@Model.Designation" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Status</label>
+                        <input value="@Model.Status" readonly />
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Hire Date</label>
+                        <input value="@Model.HireDate.ToString("dd-MMM-yyyy")" readonly />
+                    </div>
+
+                </div>
+
+                <div style="margin-top:30px;">
+                    <a href="/Admin/EditFaculty/@Model.FacultyID"
+                       class="view"
+                       style="padding:12px 25px;text-decoration:none;">
+                        Edit Faculty
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

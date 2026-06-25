@@ -1,0 +1,72 @@
+﻿@model HiSUP.Models.Student
+
+@{
+    Layout = null;
+    var courses = ViewBag.Courses;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Student/Dashboard/@Model.StudentID" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>View your personal and academic information.</p>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-grid">
+
+                <div class="info-box">
+                    <label>Roll No</label>
+                    <p>@Model.RollNo</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Name</label>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Email</label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Program</label>
+                    <p>@Model.ProgramName</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Section</label>
+                    <p>@Model.Section</p>
+                </div>
+
+                <div class="info-box">
+                    <label>CGPA</label>
+                    <p>@(Model.CGPA ?? 0)</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Status</label>
+                    <p>@Model.Status</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

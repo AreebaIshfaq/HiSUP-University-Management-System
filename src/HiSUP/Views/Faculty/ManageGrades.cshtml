@@ -1,0 +1,162 @@
+﻿@model IEnumerable<HiSUP.Models.AssessmentMark>
+
+@{
+    Layout = null;
+    var student = ViewBag.Student as HiSUP.Models.Student;
+    var finalGrade = ViewBag.FinalGrade as HiSUP.Models.FinalGrade;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Grades</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Faculty/EnterGrades?facultyId=@ViewBag.FacultyId&sectionId=@ViewBag.SectionId" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Manage Grades</h1>
+                <p>@student?.RollNo - @student?.Name</p>
+            </div>
+
+            <a href="/Faculty/EnterGrades?facultyId=@ViewBag.FacultyId&sectionId=@ViewBag.SectionId" class="add-btn">Back</a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error">@TempData["Error"]</div>
+        }
+
+        <div class="edit-card">
+            <h2 class="table-title">Add Assessment Marks</h2>
+
+            <form asp-controller="Faculty" asp-action="AddAssessment" method="post">
+                <input type="hidden" name="enrollmentId" value="@ViewBag.EnrollmentId" />
+                <input type="hidden" name="facultyId" value="@ViewBag.FacultyId" />
+                <input type="hidden" name="sectionId" value="@ViewBag.SectionId" />
+
+                <div class="form-grid">
+                    <select name="assessmentType" required>
+                        <option value="">Select Type</option>
+                        <option value="Quiz">Quiz</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Mid">Mid</option>
+                        <option value="Final">Final</option>
+                    </select>
+
+                    <input type="number" name="assessmentNo" placeholder="No e.g. 1 for Q1/A1" />
+
+                    <input type="number" step="0.01" name="marksObtained" placeholder="Marks Obtained" required />
+
+                    <input type="number" step="0.01" name="totalMarks" placeholder="Total Marks" required />
+                </div>
+
+                <button type="submit" class="save-btn">Add Marks</button>
+            </form>
+        </div>
+
+        <div class="student-table-card">
+            <h2 class="table-title">Assessment Record</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Assessment</th>
+                        <th>Marks</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>
+                                @{
+                                    string assessmentDisplay = m.AssessmentType;
+
+                                    if (m.AssessmentType == "Quiz")
+                                        assessmentDisplay = $"Q{m.AssessmentNo}";
+
+                                    else if (m.AssessmentType == "Assignment")
+                                        assessmentDisplay = $"A{m.AssessmentNo}";
+                                }
+
+                                @assessmentDisplay
+                            </td>
+
+                            <td>@m.MarksObtained</td>
+                            <td>@m.TotalMarks</td>
+                            <td>@m.CreatedDate.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="edit-card">
+            <form asp-controller="Faculty" asp-action="CalculateFinalGrade" method="post">
+                <input type="hidden" name="enrollmentId" value="@ViewBag.EnrollmentId" />
+                <input type="hidden" name="facultyId" value="@ViewBag.FacultyId" />
+                <input type="hidden" name="sectionId" value="@ViewBag.SectionId" />
+
+                <button type="submit" class="save-btn">Calculate Final Grade & CGPA</button>
+            </form>
+        </div>
+
+        @if (finalGrade != null)
+        {
+            <div class="portal-summary">
+                <div class="summary-card">
+                    <h3>Quiz 10%</h3>
+                    <p>@finalGrade.QuizWeighted</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Assignment 10%</h3>
+                    <p>@finalGrade.AssignmentWeighted</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Mid 30%</h3>
+                    <p>@finalGrade.MidWeighted</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Final 50%</h3>
+                    <p>@finalGrade.FinalWeighted</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Total</h3>
+                    <p>@finalGrade.TotalMarks</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Grade</h3>
+                    <p>@finalGrade.GradeLetter</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>GPA</h3>
+                    <p>@finalGrade.GPA</p>
+                </div>
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>

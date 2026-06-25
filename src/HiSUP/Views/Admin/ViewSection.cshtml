@@ -1,0 +1,106 @@
+﻿@model HiSUP.Models.Section
+
+@{
+    ViewData["Title"] = "View Section";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Section Details</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="student-page">
+
+    <a href="/Admin/Sections" class="back-btn">←</a>
+
+    <div class="student-container">
+
+        <div class="student-header">
+            <div>
+                <h1>Section Details</h1>
+                <p>View complete section information.</p>
+            </div>
+
+            <a href="/Admin/EditSection/@Model.SectionID" class="add-btn">
+                Edit Section
+            </a>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-grid">
+
+                <div class="info-box">
+                    <label>Section Code</label>
+                    <p>@Model.SectionCode</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Course</label>
+                    <p>
+                        @{
+                            var courseName = "";
+
+                            foreach (var c in ViewBag.Courses)
+                            {
+                                if (c.CourseID == Model.CourseID)
+                                {
+                                    courseName = c.CourseCode + " - " + c.CourseName;
+                                    break;
+                                }
+                            }
+                        }
+                        @courseName
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <label>Faculty</label>
+                    <p>
+                        @{
+                            var facultyName = "";
+
+                            foreach (var f in ViewBag.Faculty)
+                            {
+                                if (f.FacultyID == Model.FacultyID)
+                                {
+                                    facultyName = f.Name;
+                                    break;
+                                }
+                            }
+                        }
+                        @facultyName
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <label>Semester</label>
+                    <p>@Model.Semester</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Year</label>
+                    <p>@Model.Year</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Capacity</label>
+                    <p>@Model.Capacity</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Enrolled Students</label>
+                    <p>@Model.EnrolledCount</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
